@@ -46,7 +46,8 @@
 │   │   └── index.js  # 入口文件
 │   └── package.json  # 后端依赖配置
 ├── docs              # 文档
-│   └── design        # 设计文档
+│   ├── design        # 设计文档
+│   └── Git分支管理指南.md # Git分支管理指南
 └── 需求拆解文档.md    # 需求分析文档
 ```
 
@@ -72,3 +73,30 @@
 - [ ] 集成测试
 - [ ] 用户验收测试
 - [ ] 性能优化
+
+## Git分支管理
+
+本项目采用功能分支开发模式：
+
+### 分支创建
+```bash
+# 创建前端开发分支
+git checkout -b feature/frontend
+
+# 创建后端开发分支
+git checkout -b feature/backend
+```
+
+### 分支合并
+```bash
+# 切换到主分支
+git checkout master
+
+# 合并前端分支
+git merge feature/frontend
+
+# 合并后端分支
+git merge feature/backend
+```
+
+详细分支管理指南请参考 [Git分支管理指南](docs/Git分支管理指南.md)
