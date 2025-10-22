@@ -60,7 +60,7 @@
 
 ### 阶段二：基础功能开发
 - [x] 搭建前后端基础框架
-- [ ] 实现学生信息管理功能
+- [x] 实现学生信息管理功能
 - [ ] 实现查询与筛选功能
 
 ### 阶段三：AI辅助功能开发
@@ -100,3 +100,26 @@ git merge feature/backend
 ```
 
 详细分支管理指南请参考 [Git分支管理指南](docs/Git分支管理指南.md)
+
+## 项目运行说明
+
+### 后端运行
+```bash
+cd backend
+npm install
+npm start
+```
+
+### 前端运行
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+### 访问项目
+- 前端地址：http://localhost:3000
+- 后端API地址：http://localhost:3001
+
+### 数据库配置
+确保MongoDB服务已启动，默认连接地址：mongodb://localhost:27017/studentInfoManagement
