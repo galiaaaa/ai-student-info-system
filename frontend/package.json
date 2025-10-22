@@ -1,0 +1,28 @@
+{
+  "name": "student-info-management-frontend",
+  "version": "1.0.0",
+  "description": "AI辅助的学生信息管理系统 - 前端",
+  "main": "index.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "serve": "vite preview"
+  },
+  "keywords": [
+    "student",
+    "management",
+    "ai"
+  ],
+  "author": "Student",
+  "license": "MIT",
+  "dependencies": {
+    "vue": "^3.2.0",
+    "vue-router": "^4.0.0",
+    "axios": "^0.24.0",
+    "element-plus": "^1.2.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^1.9.0",
+    "vite": "^2.6.0"
+  }
+}

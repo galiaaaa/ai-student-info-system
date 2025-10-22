@@ -1,0 +1,27 @@
+{
+  "name": "student-info-management-backend",
+  "version": "1.0.0",
+  "description": "AI辅助的学生信息管理系统 - 后端",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "nodemon src/index.js"
+  },
+  "keywords": [
+    "student",
+    "management",
+    "api",
+    "express"
+  ],
+  "author": "Student",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.17.1",
+    "mongoose": "^6.0.0",
+    "cors": "^2.8.5",
+    "body-parser": "^1.19.0"
+  },
+  "devDependencies": {
+    "nodemon": "^2.0.12"
+  }
+}

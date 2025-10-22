@@ -11,20 +11,20 @@
 ## 技术栈
 
 ### 前端
-- React/Vue.js
-- ECharts/D3.js
+- Vue.js 3 + Vite
+- Element Plus UI库
 - Axios
+- Vue Router
 
 ### 后端
-- Node.js/Python Flask
-- MongoDB/MySQL
-- Express.js/FastAPI
+- Node.js + Express
+- MongoDB + Mongoose
+- RESTful API
 
 ### AI辅助
-- Python
-- Pandas/Numpy
-- Scikit-learn
-- Matplotlib/Seaborn
+- JavaScript/Node.js（模拟AI逻辑）
+- 统计分析算法
+- 数据可视化
 
 ## 项目结构
 
@@ -32,9 +32,19 @@
 .
 ├── frontend          # 前端代码
 │   ├── public        # 静态资源
-│   └── src           # 源代码
+│   ├── src           # 源代码
+│   │   ├── views     # 页面组件
+│   │   ├── router    # 路由配置
+│   │   └── main.js   # 入口文件
+│   ├── package.json  # 前端依赖配置
+│   └── vite.config.js # Vite配置
 ├── backend           # 后端代码
-│   └── src           # 源代码
+│   ├── src           # 源代码
+│   │   ├── models    # 数据模型
+│   │   ├── controllers # 控制器
+│   │   ├── routes    # 路由
+│   │   └── index.js  # 入口文件
+│   └── package.json  # 后端依赖配置
 ├── docs              # 文档
 │   └── design        # 设计文档
 └── 需求拆解文档.md    # 需求分析文档
@@ -48,7 +58,7 @@
 - [x] 创建项目目录结构
 
 ### 阶段二：基础功能开发
-- [ ] 搭建前后端基础框架
+- [x] 搭建前后端基础框架
 - [ ] 实现学生信息管理功能
 - [ ] 实现查询与筛选功能
 
