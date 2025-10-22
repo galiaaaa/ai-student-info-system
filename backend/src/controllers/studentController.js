@@ -60,7 +60,7 @@ exports.deleteStudent = async (req, res) => {
   }
 };
 
-// 根据条件筛选学生
+// 根据条件筛选学生 (主分支版本)
 exports.filterStudents = async (req, res) => {
   try {
     const { class: className, minScore, maxScore, name } = req.query;
