@@ -8,6 +8,9 @@ router.get('/', studentController.getAllStudents);
 // 根据ID获取学生信息
 router.get('/:id', studentController.getStudentById);
 
+// 根据学号获取学生信息
+router.get('/studentId/:studentId', studentController.getStudentByStudentId);
+
 // 创建学生信息
 router.post('/', studentController.createStudent);
 

@@ -86,3 +86,17 @@ exports.filterStudents = async (req, res) => {
     res.status(500).json({ message: error.message });
   }
 };
+
+// 根据学号精确查询学生
+exports.getStudentByStudentId = async (req, res) => {
+  try {
+    const { studentId } = req.params;
+    const student = await Student.findOne({ studentId });
+    if (!student) {
+      return res.status(404).json({ message: '学生信息不存在' });
+    }
+    res.json(student);
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};
