@@ -14,4 +14,7 @@ router.get('/rankings', analysisController.getRankings);
 // 生成学习建议
 router.get('/recommendations', analysisController.generateRecommendations);
 
+// 获取综合分析报告
+router.get('/report', analysisController.getAnalysisReport);
+
 module.exports = router;

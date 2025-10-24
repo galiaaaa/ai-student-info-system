@@ -3,25 +3,20 @@ const mongoose = require('mongoose');
 const studentSchema = new mongoose.Schema({
   name: {
     type: String,
-    required: true,
-    trim: true
+    required: true
   },
   studentId: {
     type: String,
     required: true,
-    unique: true,
-    trim: true
+    unique: true
   },
   class: {
     type: String,
-    required: true,
-    trim: true
+    required: true
   },
   score: {
     type: Number,
-    required: true,
-    min: 0,
-    max: 100
+    required: true
   }
 }, {
   timestamps: true

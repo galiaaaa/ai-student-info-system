@@ -161,3 +161,92 @@ exports.generateRecommendations = async (req, res) => {
     res.status(500).json({ message: error.message });
   }
 };
+
+// 综合分析报告（新增）
+exports.getAnalysisReport = async (req, res) => {
+  try {
+    console.log('[INFO] 调用综合分析报告接口');
+    
+    // 获取所有班级
+    const classes = await Student.distinct('class');
+    console.log('[INFO] 获取到班级列表:', classes);
+    
+    // 为每个班级生成分析数据
+    const classReports = [];
+    
+    for (const className of classes) {
+      const students = await Student.find({ class: className });
+      
+      if (students.length > 0) {
+        // 计算平均分
+        const totalScore = students.reduce((sum, student) => sum + student.score, 0);
+        const averageScore = totalScore / students.length;
+        
+        // 计算成绩分布
+        const distribution = {
+          '90-100': 0,
+          '80-89': 0,
+          '70-79': 0,
+          '60-69': 0,
+          'below60': 0
+        };
+        
+        students.forEach(student => {
+          const score = student.score;
+          if (score >= 90) {
+            distribution['90-100']++;
+          } else if (score >= 80) {
+            distribution['80-89']++;
+          } else if (score >= 70) {
+            distribution['70-79']++;
+          } else if (score >= 60) {
+            distribution['60-69']++;
+          } else {
+            distribution['below60']++;
+          }
+        });
+        
+        classReports.push({
+          class: className,
+          studentCount: students.length,
+          averageScore: parseFloat(averageScore.toFixed(2)),
+          scoreDistribution: distribution
+        });
+      }
+    }
+    
+    // 全校总体情况
+    const allStudents = await Student.find();
+    console.log('[INFO] 获取到所有学生数量:', allStudents.length);
+    
+    if (allStudents.length > 0) {
+      const totalScore = allStudents.reduce((sum, student) => sum + student.score, 0);
+      const overallAverage = totalScore / allStudents.length;
+      
+      const result = {
+        overall: {
+          studentCount: allStudents.length,
+          averageScore: parseFloat(overallAverage.toFixed(2))
+        },
+        byClass: classReports
+      };
+      
+      console.log('[INFO] 返回分析报告结果:', result);
+      res.json(result);
+    } else {
+      const result = {
+        overall: {
+          studentCount: 0,
+          averageScore: 0
+        },
+        byClass: []
+      };
+      
+      console.log('[INFO] 返回空分析报告结果:', result);
+      res.json(result);
+    }
+  } catch (error) {
+    console.error('[ERROR] 综合分析报告接口出错:', error.message);
+    res.status(500).json({ message: error.message });
+  }
+};
